@@ -311,6 +311,10 @@
 % Usage: \medium{<medium handle>}
 \newcommand*{\medium}[1]{\def\@medium{#1}}
 
+% Defines writer's telegram (optional)
+% Usage: \telegram{<telegram handle>}
+\newcommand*{\telegram}[1]{\def\@telegram{#1}}
+
 % Defines writer's skype (optional)
 % Usage: \skype{<skype account>}
 \newcommand*{\skype}[1]{\def\@skype{#1}}
@@ -373,6 +377,16 @@
 %-------------------------------------------------------------------------------
 %                Commands for utilities
 %-------------------------------------------------------------------------------
+% Use to print one item of the header contact line, preceded by the
+% separator unless it is the first one
+\newcommand*{\acvHeaderSocialItem}[1]{%
+  \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
+  #1%
+}
+
+% Separator between the two elements of an entry line
+\newcommand{\acvEntrySep}{{\fontsize{9pt}{1em}\bodyfontlight\upshape\color{lighttext}\enskip\textbar\enskip}}
+
 % Use to align an element of tabular table
 \newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
 \newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
@@ -396,95 +410,41 @@
     \\[\acvHeaderAfterNameSkip]%
     \ifthenelse{\isundefined{\@position}}{}{\headerpositionstyle{\@position\\[\acvHeaderAfterPositionSkip]}}%
     \ifthenelse{\isundefined{\@address}}{}{\headeraddressstyle{\@address\\[\acvHeaderAfterAddressSkip]}}%
+    % Contact line: plain-text URLs instead of icon glyphs, so that text
+    % extractors (ATS parsers) read every item as it is displayed
     \headersocialstyle{%
       \newbool{isstart}%
       \setbool{isstart}{true}%
-      \ifthenelse{\isundefined{\@mobile}}%
-        {}%
-        {%
-          \faMobile\acvHeaderIconSep\@mobile%
-          \setbool{isstart}{false}%
-        }%
       \ifthenelse{\isundefined{\@email}}%
         {}%
-        {%
-          \ifbool{isstart}%
-            {%
-              \setbool{istart}{false}%
-            }%
-            {\acvHeaderSocialSep}%
-          \href{mailto:\@email}{\faEnvelope\acvHeaderIconSep\@email}%
-        }%
-      \ifthenelse{\isundefined{\@homepage}}%
+        {\acvHeaderSocialItem{\href{mailto:\@email}{\@email}}}%
+      \ifthenelse{\isundefined{\@mobile}}%
         {}%
-        {%
-          \ifbool{isstart}%
-            {%
-              \setbool{istart}{false}%
-            }%
-            {\acvHeaderSocialSep}%
-          \href{http://\@homepage}{\faHome\acvHeaderIconSep\@homepage}%
-        }%
-      \ifthenelse{\isundefined{\@github}}%
-        {}%
-        {%
-          \ifbool{isstart}%
-            {%
-              \setbool{istart}{false}%
-            }%
-            {\acvHeaderSocialSep}%
-          \href{https://github.com/\@github}{\faGithubSquare\acvHeaderIconSep\@github}%
-        }%
-      \ifthenelse{\isundefined{\@stackoverflowid}}%
-        {}%
-        {%
-          \ifbool{isstart}%
-            {%
-              \setbool{istart}{false} %
-            }%
-            {\acvHeaderSocialSep}%
-          \href{https://stackoverflow.com/users/\@stackoverflowid}{\faStackOverflow\acvHeaderIconSep\@stackoverflowname}%
-        }%
+        {\acvHeaderSocialItem{\@mobile}}%
       \ifthenelse{\isundefined{\@linkedin}}%
         {}%
-        {%
-          \ifbool{isstart}%
-            {%
-              \setbool{istart}{false}%
-            }%
-            {\acvHeaderSocialSep}%
-          \href{https://www.linkedin.com/in/\@linkedin}{\faLinkedinSquare\acvHeaderIconSep\@linkedin}%
-        }%
+        {\acvHeaderSocialItem{\href{https://www.linkedin.com/in/\@linkedin}{linkedin.com/in/\@linkedin}}}%
+      \ifthenelse{\isundefined{\@github}}%
+        {}%
+        {\acvHeaderSocialItem{\href{https://github.com/\@github}{github.com/\@github}}}%
+      \ifthenelse{\isundefined{\@homepage}}%
+        {}%
+        {\acvHeaderSocialItem{\href{https://\@homepage}{\@homepage}}}%
       \ifthenelse{\isundefined{\@medium}}%
         {}%
-        {%
-          \ifbool{isstart}%
-            {%
-              \setbool{istart}{false} %
-            }%
-            {\acvHeaderSocialSep}%
-          \href{https://medium.com/\@medium}{\faPencil\acvHeaderIconSep\@medium}%
-        }%
+        {\acvHeaderSocialItem{\href{https://medium.com/\@medium}{medium.com/\@medium}}}%
+      \ifthenelse{\isundefined{\@telegram}}%
+        {}%
+        {\acvHeaderSocialItem{\href{https://t.me/\@telegram}{t.me/\@telegram}}}%
+      \ifthenelse{\isundefined{\@stackoverflowid}}%
+        {}%
+        {\acvHeaderSocialItem{\href{https://stackoverflow.com/users/\@stackoverflowid}{stackoverflow.com/users/\@stackoverflowid}}}%
       \ifthenelse{\isundefined{\@twitter}}%
         {}%
-        {%
-          \ifbool{isstart}%
-            {%
-              \setbool{istart}{false} %
-            }%
-            {\acvHeaderSocialSep}%
-          \href{https://twitter.com/\@twitter}{\faTwitter\acvHeaderIconSep\@twitter}%
-        }%
+        {\acvHeaderSocialItem{\href{https://twitter.com/\@twitter}{twitter.com/\@twitter}}}%
       \ifthenelse{\isundefined{\@skype}}%
         {}%
-        {%
-          \ifbool{isstart}%
-            {%
-              \setbool{istart}{false} %
-            }%
-            {\acvHeaderSocialSep}%
-          \faSkype\acvHeaderIconSep\@skype%
-        }%
+        {\acvHeaderSocialItem{\@skype}}%
     } \\[\acvHeaderAfterSocialSkip]%
     \ifthenelse{\isundefined{\@quote}}%
       {}%
@@ -538,14 +498,17 @@
 \newcommand*{\cventry}[5]{%
   \setlength\tabcolsep{0pt}
   \setlength{\extrarowheight}{0pt}
-  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} L{\textwidth - 4.5cm} R{4.5cm}}
+  % Single left-aligned column: organization and location on the first line,
+  % position and dates on the second. A right-aligned column gets detached
+  % from its entry by text extractors (ATS parsers)
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} L{\textwidth}}
     \ifempty{#2#3}
-      {\entrypositionstyle{#1} & \entrydatestyle{#4} \\}
-      {\entrytitlestyle{#2} & \entrylocationstyle{#3} \\
-      \entrypositionstyle{#1} & \entrydatestyle{#4} \\}
-    \multicolumn{2}{L{\textwidth}}{\descriptionstyle{#5}} \\
+      {\entrypositionstyle{#1}\ifempty{#4}{}{\acvEntrySep\entrydatestyle{#4}} \\}
+      {\entrytitlestyle{#2}\ifempty{#3}{}{\acvEntrySep\entrylocationstyle{#3}} \\
+      \entrypositionstyle{#1}\ifempty{#4}{}{\acvEntrySep\entrydatestyle{#4}} \\}
+    \ifempty{#5}{}{\descriptionstyle{#5} \\}
   \end{tabular*}
-  \vspace{2mm}
+  \ifempty{#5}{\vspace{-3mm}}{\vspace{2mm}}
 }
 
 % Define an environment for cvsubentry
@@ -593,7 +556,7 @@
   \begin{center}
     \setlength\tabcolsep{1ex}
     \setlength{\extrarowheight}{0pt}
-    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} r L{\textwidth * \real{0.838}}}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} r L{\textwidth * \real{0.81}}}
 }{%
     \end{tabular*}
   \end{center}

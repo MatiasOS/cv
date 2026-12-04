@@ -27,6 +27,12 @@
 \geometry{left=2cm, top=1cm, right=2cm, bottom=2cm, footskip=.5cm} % Configure page margins with geometry
 \fontdir[fonts/] % Specify the location of the included fonts
 
+% No hyphenation at line ends: text extractors (ATS parsers) read a keyword
+% split as "Open-" / "Zeppelin" as two unknown words
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=3em
+
 % Color for highlights
 \colorlet{awesome}{awesome-skyblue} % Default colors include: awesome-emerald, awesome-skyblue, awesome-red, awesome-pink, awesome-orange, awesome-nephritis, awesome-concrete, awesome-darknight
 
@@ -36,24 +42,24 @@
 %\definecolor{text}{HTML}{414141}
 %\definecolor{graytext}{HTML}{414141}
 %\definecolor{lighttext}{HTML}{414141}
-\renewcommand{\acvHeaderSocialSep}{\quad\textbar\quad} % If you would like to change the social information separator from a pipe (|) to something else
+\renewcommand{\acvHeaderSocialSep}{\enskip\textbar\enskip} % If you would like to change the social information separator from a pipe (|) to something else
 
 %----------------------------------------------------------------------------------------
 %	PERSONAL INFORMATION
 %----------------------------------------------------------------------------------------
 \name{Matías}{Oveja Smith}
 % \address{Tandil, Argentina}
-\mobile{t.me/mati\_os}
 \email{matias.ovejasmith@gmail.com}
-\homepage{x.com/mati\_os\_eth}
+\linkedin{movejasmith}
 \github{MatiasOS}
-\linkedin{mOvejaSmith}
+\homepage{x.com/mati\_os\_eth}
 \medium{@mati-os}
+\telegram{mati\_os}
 %\skype{movejasmith}
 %\stackoverflow{SOid}{SOname}
 \position{software engineer} % Your expertise/fields
 % \quote{Find me on X as mati_os_eth} % A quote or statement
-\makecvfooter{\today}{Matías Oveja Smith}{\thepage} % Specify the letter footer with 3 arguments: (<left>, <center>, <right>), leave any of these blank if they are not needed
+\makecvfooter{}{Matías Oveja Smith}{\thepage} % Specify the letter footer with 3 arguments: (<left>, <center>, <right>), leave any of these blank if they are not needed
 
 %----------------------------------------------------------------------------------------
 \begin{document}

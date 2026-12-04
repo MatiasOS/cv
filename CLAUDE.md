@@ -22,8 +22,9 @@ This is a LaTeX CV built on the [Awesome-CV](http://www.intridea.com/blog/2011/5
   - `skills.tex` — Technical skills grid
   - `experience.tex` — Work history entries
   - `education.tex` — Education entries
-  - `extras.tex` — Talks, workshops, hackathons (currently commented out in main .tex)
-  - `writing.tex` — Technical writing (currently commented out in main .tex)
+  - `certifications.tex` — Certifications (plain bullet list)
+  - `extras.tex` — Talks, workshops, hackathons
+  - `writing.tex` — Publications
 - **`eng/cover_letter.tex`** — Separate cover letter document using the same class.
 
 ## Key Macros (from awesome-cv.cls)
@@ -34,6 +35,16 @@ This is a LaTeX CV built on the [Awesome-CV](http://www.intridea.com/blog/2011/5
 | `\cventry{Position}{Company}{Location}{Dates}{Description}` | Job/education entry (used inside `cventries` environment) |
 | `\cvskill{Category}{Skills}` | Skill row (used inside `cvskills` environment) |
 | `\cvhonor{Award}{Title}{Location}{Date}` | Honor/event entry (used inside `cvhonors` environment) |
+
+## ATS constraints
+
+The PDF must stay readable by resume parsers, which extract text by position. Keep these when editing the class or the content:
+
+- No right-aligned columns in entries: `\cventry` prints `Organization | Location` and `POSITION | Dates` left-aligned, because a right-hand column gets detached from its entry.
+- No icon fonts in the header: contact items are full URLs in plain text (`linkedin.com/in/...`, `github.com/...`).
+- No hyphenation at line ends (`\hyphenpenalty=10000` in the main .tex), so keywords are never split.
+- Dates as `Mon YYYY – Mon YYYY`, one real employer or institution per entry, standard section names.
+- Keep the CV at 2 pages; check with `pdfinfo` after building, and check the reading order with `pdftotext eng/matias_oveja_smith.pdf -`.
 
 ## Color Schemes
 
